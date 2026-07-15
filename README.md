@@ -142,10 +142,3 @@ curl -s http://localhost:8080/operations/op-demo-2
 | `SUBMIT_BASE_DELAY` / `SUBMIT_MAX_DELAY` | базовая/макс. задержка backoff (сек.) | `0.5` / `20` |
 | `SWEEP_INTERVAL` | период фонового sweep (сек.) | `30` |
 | `PROVIDER_TIMEOUT` | таймаут HTTP-вызова провайдера (сек.) | `10` |
-
-## Известные ограничения
-
-- Один процесс `uvicorn` (без нескольких воркеров) — синхронизация внутри
-  процесса через `asyncio.Lock` + SQLite `BEGIN IMMEDIATE`. Для
-  горизонтального масштабирования потребовалась бы внешняя БД с
-  row-level locking (Postgres) вместо SQLite.
